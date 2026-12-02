@@ -3,76 +3,366 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Referências Bibliográficas</title>
+  <title>Referências Bibliográficas &ndash; TCC</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --item-bg: #f9fafb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 2.25rem 2rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-text {
+      flex: 1 1 280px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.1rem;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-download:hover {
+      background-color: var(--accent-hover);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-download svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .count-badge {
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ref-item {
+      padding: 0.9rem 1.1rem;
+      border-left: 3px solid var(--border);
+      background: var(--item-bg);
+      border-radius: 0 8px 8px 0;
+      text-align: left;
+      overflow-wrap: anywhere;
+      transition: border-color 0.15s ease;
+    }
+
+    .ref-item:hover {
+      border-left-color: var(--accent);
+    }
+
+    .ref-item a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .ref-item a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem 1rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem 0.6rem 2.5rem;
+      }
+      .container {
+        padding: 1.4rem 1.1rem;
+        border-radius: 10px;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      .btn-download {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 2cm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-family: "Times New Roman", Times, Georgia, serif;
+        font-size: 11pt;
+        line-height: 1.5;
+        padding: 0;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      header {
+        border-bottom: 1px solid #d1d5db;
+        padding-bottom: 0.6rem;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        font-size: 16pt;
+        color: #000000;
+      }
+      .subtitle {
+        font-size: 10pt;
+        color: #4b5563;
+      }
+      .btn-download,
+      .toolbar,
+      .empty-state {
+        display: none !important;
+      }
+      .ref-list {
+        gap: 0.6rem;
+      }
+      .ref-item {
+        background: transparent;
+        border-left: none;
+        border-radius: 0;
+        padding: 0.15rem 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .ref-item a {
+        color: #1d4ed8;
+        text-decoration: underline;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Referências Bibliográficas</h1>
-  <p>AHMAD, Ans; FERNÁNDEZ GALEOTE, Daniel; XI, Nannan; HAMARI, Juho. Gamification of Personal Finance: A Systematic Literature Review. In: <strong>Pacific Asia Conference on Information Systems (PACIS 2025) Proceedings</strong>. 2025. Disponível em: <a href="https://aisel.aisnet.org/pacis2025/general_topic/general_topic/20/" target="_blank" rel="noopener noreferrer">https://aisel.aisnet.org/pacis2025/general_topic/general_topic/20/</a>. Acesso em: 12 mar. 2026.</p>
-  <p>ALLAS, Tera et al. <strong>Notes from the AI frontier</strong>: Modeling the impact of AI on the world economy. McKinsey Global Institute, set. 2018.</p>
-  <p>ALMEIDA, R. S. et al. Inteligência artificial aplicada à gestão financeira: tendências e desafios operacionais. <strong>Revista Brasileira de Tecnologia e Finanças</strong>, v. 8, n. 1, p. 12&ndash;28, 2025.</p>
-  <p>ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. RTE 236 &ndash; Revista Técnica de Educação. Rio de Janeiro: <strong>ABNT</strong>, 2023. p. 16. Disponível em: <a href="https://abt-br.org.br/wp-content/uploads/2023/03/RTE_236.pdf" target="_blank" rel="noopener noreferrer">https://abt-br.org.br/wp-content/uploads/2023/03/RTE_236.pdf</a>. Acesso em: 13 mar. 2026.</p>
-  <p>BANCO CENTRAL DO BRASIL. <strong>Série Cidadania Financeira</strong>: estudos sobre educação e inclusão financeira no Brasil. Brasília: <strong>BCB</strong>, 2018.</p>
-  <p>BANCO CENTRAL DO BRASIL. Open Finance (página institucional). Brasília: <strong>BCB</strong>, [2024]. Disponível em: <a href="https://www.bcb.gov.br/estabilidadefinanceira/openbanking" target="_blank" rel="noopener noreferrer">https://www.bcb.gov.br/estabilidadefinanceira/openbanking</a>. Acesso em: 12 mar. 2026.</p>
-  <p>BANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de maio de 2025. Divulga a versão 7.0 do Manual de APIs do Open Finance. Brasília: <strong>BCB</strong>, 2025. Disponível em: <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf" target="_blank" rel="noopener noreferrer">https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf</a>. Acesso em: 12 mar. 2026.</p>
-  <p>BARBOSA, J. L. N. et al. Introdução ao Processamento de Linguagem Natural usando Python. In: <strong>III Escola Regional de Informática do Piauí (ERIPI)</strong>. Livro Anais Artigos e Minicursos, v. 1, n. 1, p. 336&ndash;360, jun. 2017. Disponível em: <a href="https://www.facom.ufu.br/~wendelmelo/terceiros/tutorial_nltk.pdf" target="_blank" rel="noopener noreferrer">https://www.facom.ufu.br/~wendelmelo/terceiros/tutorial_nltk.pdf</a>. Acesso em: 14 mar. 2026.</p>
-  <p>BARDIN, Laurence. <strong>Análise de conteúdo</strong>. São Paulo: Edições 70, 2016.</p>
-  <p>BINNER, Jane M.; KENDALL, Graham; CHEN, Shu-Heng (Ed.). <strong>Applications of Artificial Intelligence in Finance and Economics</strong>. Amsterdam: Elsevier, 2004. (Advances in Econometrics, v. 19).</p>
-  <p>BITRIÁN, Paula; BUIL, Isabel; CATALÁN, Sara. Making finance fun: the gamification of personal financial management apps. <strong>International Journal of Bank Marketing</strong>, v. 39, n. 7, p. 1310&ndash;1332, 2021. DOI: 10.1108/IJBM-02-2021-0074. Disponível em: <a href="https://zaguan.unizar.es/record/110844" target="_blank" rel="noopener noreferrer">https://zaguan.unizar.es/record/110844</a>. Acesso em: 12 mar. 2026.</p>
-  <p>BRASIL. Lei n<sup>o</sup> 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). <strong>Diário Oficial da União</strong>: seção 1, Brasília, DF, ano 155, n. 157, p. 59&ndash;64, 15 ago. 2018.</p>
-  <p>CAHN, Jack. <strong>CHATBOT: Architecture, Design, &amp; Development</strong>. 2017. 67 f. Senior Thesis (Computer and Information Science) &ndash; School of Engineering and Applied Science, University of Pennsylvania, Philadelphia, 2017. Disponível em: <a href="https://repository.upenn.edu/curej/204" target="_blank" rel="noopener noreferrer">https://repository.upenn.edu/curej/204</a>. Acesso em: 13 mar. 2026.</p>
-  <p>CAVALCANTE, Rodolfo C.; BRASILEIRO, Rodrigo C.; SOUZA, Victor L. F.; NOBREGA, Jarley P.; OLIVEIRA, Adriano L. I. Computational Intelligence and Financial Markets: A Survey and Future Directions. <strong>Expert Systems with Applications</strong>, v. 55, p. 194&ndash;211, ago. 2016.</p>
-  <p>ČERNEVIČIENĖ, Jurgita; KABAŠINSKAS, Audrius. Explainable artificial intelligence (XAI) in finance: a systematic literature review. <strong>Artificial Intelligence Review</strong>, v. 57, 2024. DOI: 10.1007/s10462-024-10854-8. Disponível em: <a href="https://link.springer.com/content/pdf/10.1007/s10462-024-10854-8.pdf" target="_blank" rel="noopener noreferrer">https://link.springer.com/content/pdf/10.1007/s10462-024-10854-8.pdf</a>. Acesso em: 12 mar. 2026.</p>
-  <p>CHENG, Xusen et al. Exploring the impact of artificial intelligence on organizational transformation and business innovation. <strong>Journal of Business Research</strong>, v. 139, p. 218&ndash;230, 2022.</p>
-  <p>CONSELHO NACIONAL DE DESENVOLVIMENTO CIENTÍFICO E TECNOLÓGICO (CNPq). <strong>Portaria CNPq n<sup>o</sup> 2.664, de 6 de março de 2026</strong>. Dispõe sobre diretrizes de integridade científica e uso transparente de inteligência artificial generativa em atividades de pesquisa. Brasília, DF: CNPq, 2026.</p>
-  <p>CORDEIRO, Nilton José Neves; COSTA, Manoel Guto Vasconcelos; SILVA, Márcio Nascimento da. Educação Financeira no Brasil: uma perspectiva panorâmica. <strong>Ensino da Matemática em Debate</strong>, São Paulo, v. 5, n. 1, p. 69&ndash;84, 2018.</p>
-  <p>CRESWELL, John W. <strong>Projeto de pesquisa</strong>: métodos qualitativo, quantitativo e misto. 3. ed. Porto Alegre: Artmed, 2010.</p>
-  <p>EXTRA. Turma da Mônica dá dicas e ensina a economizar em parceria com SPC. <strong>Jornal Extra</strong>, Rio de Janeiro, 21 mar. 2014. Economia. Disponível em: <a href="https://extra.globo.com/noticias/economia/turma-da-monica-da-dicas-ensina-economizar-em-parceria-com-spc-11932400.html" target="_blank" rel="noopener noreferrer">https://extra.globo.com/noticias/economia/turma-da-monica-da-dicas-ensina-economizar-em-parceria-com-spc-11932400.html</a>. Acesso em: 13 abr. 2026.</p>
-  <p>FONTES, Edison. <strong>Segurando a informação</strong>: políticas e normas para a segurança da informação. Rio de Janeiro: Brasport, 2006.</p>
-  <p>GIL, Antonio Carlos. <strong>Como elaborar projetos de pesquisa</strong>. 6. ed. São Paulo: Atlas, 2017.</p>
-  <p>GOKUL, S. <strong>Artificial Intelligence and Machine Learning Fundamentals</strong>. Birmingham: Packt Publishing, 2018.</p>
-  <p>GOMES, Dennis dos Santos. Inteligência Artificial: Conceitos e Aplicações. <strong>Revista Olhar Científico</strong>, Ariquemes, v. 1, n. 2, p. 234&ndash;246, ago./dez. 2010. Disponível em: <a href="https://www.professores.uff.br/screspo/wp-content/uploads/sites/127/2017/09/ia_intro.pdf" target="_blank" rel="noopener noreferrer">https://www.professores.uff.br/screspo/wp-content/uploads/sites/127/2017/09/ia_intro.pdf</a>. Acesso em: 12 mar. 2026.</p>
-  <p>GRATTAFIORI, Aaron et al. The Llama 3 Herd of Models. <strong>arXiv preprint arXiv:2407.21783</strong>, 2024.</p>
-  <p>GUPTA, B. M.; DHAWAN, S. M. Artificial Intelligence Research in India: A Scientometric Assessment of Publications Output during 2007&ndash;16. <strong>DESIDOC Journal of Library &amp; Information Technology</strong>, v. 38, n. 6, p. 416&ndash;422, 2018.</p>
-  <p>HASAN, M. M.; POPP, J.; OLÁH, J. Current landscape and influence of big data on finance. <strong>Journal of Big Data</strong>, v. 7, n. 1, p. 1&ndash;17, 2020.</p>
-  <p>LAKATOS, Eva Maria; MARCONI, Marina de Andrade. <strong>Fundamentos de metodologia científica</strong>. 8. ed. São Paulo: Atlas, 2017.</p>
-  <p>LI, X. Big Data and Machine Learning in Financial Management: Trends and Applications. <strong>Journal of Financial Data Science</strong>, v. 3, n. 2, p. 45&ndash;60, 2021.</p>
-  <p>MANGABEIRA, L. F. Percepções sobre o uso de inteligência artificial no suporte à decisão financeira pessoal. <strong>Revista de Administração e Inovação Financeira</strong>, v. 12, n. 1, p. 33&ndash;49, 2025.</p>
-  <p>MCCARTHY, John. <strong>What is Artificial Intelligence?</strong> Stanford: Computer Science Department, Stanford University, 2007.</p>
-  <p>MELO, Wendel. <strong>Repositório de Materiais Didáticos e Tutoriais de Programação e PLN</strong>. Uberlândia: FACOM/UFU, 2024. Disponível em: <a href="https://www.facom.ufu.br/~wendelmelo/" target="_blank" rel="noopener noreferrer">https://www.facom.ufu.br/~wendelmelo/</a>. Acesso em: 14 mar. 2026.</p>
-  <p>MIKALEF, Patrick; GUPTA, Manjul. Artificial intelligence capability: Conceptualization, measurement calibration, and empirical study on its impact on organizational creativity and firm performance. <strong>Information &amp; Management</strong>, v. 58, n. 3, p. 103434, 2021.</p>
-  <p>MONARD, Maria Carolina; BARANAUSKAS, José Augusto. Aplicações de Inteligência Artificial: uma visão geral. In: REZENDE, Solange Oliveira (Org.). <strong>Sistemas Inteligentes</strong>: fundamentos e aplicações. Barueri: Manole, 2000. Cap. 1, p. 1&ndash;18.</p>
-  <p>NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY (NIST). <strong>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</strong>. NIST AI 100-1, jan. 2023. Disponível em: <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf</a>. Acesso em: 12 mar. 2026.</p>
-  <p>NELSON, David M. Q.; PEREIRA, Adriano C. M.; OLIVEIRA, Renato A. de. Stock market's price movement prediction with LSTM neural networks. In: <strong>International Joint Conference on Neural Networks (IJCNN)</strong>. Anchorage: IEEE, 2017. p. 1419&ndash;1426.</p>
-  <p>NEVES, Denise Lemes Fernandes et al. A segurança da informação de encontro às conformidades da LGPD. <strong>Revista Processando o Saber</strong>, Praia Grande, v. 13, p. 186&ndash;198, 2021. Disponível em: <a href="https://www.fatecpg.edu.br/revista/index.php/ps/article/view/171" target="_blank" rel="noopener noreferrer">https://www.fatecpg.edu.br/revista/index.php/ps/article/view/171</a>. Acesso em: 14 mar. 2026.</p>
-  <p>NIELSEN, Jakob. Enhancing the explanatory power of usability heuristics. In: SIGCHI CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS (CHI '94), 1994, Boston. <strong>Proceedings [...]</strong> New York: ACM, 1994. p. 152&ndash;158.</p>
-  <p>OLIVEIRA, M. A. Ética, transparência e explicabilidade em modelos de inteligência artificial aplicados ao mercado financeiro. <strong>Revista de Governança Digital</strong>, v. 4, n. 2, p. 45&ndash;62, 2023.</p>
-  <p>OLIVEIRA, R. A. et al. Impactos operacionais e analíticos da inteligência artificial na gestão financeira contemporânea. <strong>Revista de Gestão e Finanças</strong>, v. 10, n. 3, p. 112&ndash;130, 2024.</p>
-  <p>OPEN FINANCE BRASIL. <strong>Home &ndash; Open Finance Brasil</strong>. [2024]. Disponível em: <a href="https://openfinancebrasil.org.br/" target="_blank" rel="noopener noreferrer">https://openfinancebrasil.org.br/</a>. Acesso em: 12 mar. 2026.</p>
-  <p>ORACLE CORPORATION. <strong>MySQL 8.0 Reference Manual</strong>. 2024. Disponível em: <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer">https://dev.mysql.com/doc/</a>. Acesso em: 14 mar. 2026.</p>
-  <p>ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT (OECD). <strong>Recommendation on Principles and Good Practices for Financial Education and Awareness</strong>. Paris: OECD, 2005.</p>
-  <p>ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT (OECD/INFE). <strong>Financial Education and the Crisis</strong>: Policy Paper and Guidance. Paris: OECD, 2009.</p>
-  <p>ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT (OECD). <strong>OECD/INFE 2020 International Survey of Adult Financial Literacy</strong>. Paris: OECD, 2020. Disponível em: <a href="https://www.oecd.org/en/publications/oecd-infe-2020-international-survey-of-adult-financial-literacy_145f5607-en.html" target="_blank" rel="noopener noreferrer">https://www.oecd.org/en/publications/oecd-infe-2020-international-survey-of-adult-financial-literacy_145f5607-en.html</a>. Acesso em: 12 mar. 2026.</p>
-  <p>OZILI, Peterson K. Big data and artificial intelligence for financial inclusion: benefits and issues. <strong>Artificial Intelligence and Big Data for Financial Risk Management</strong>, p. 1&ndash;18, 2021.</p>
-  <p>PALLETS PROJECTS. <strong>Flask Documentation (3.0.x)</strong>. 2024. Disponível em: <a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener noreferrer">https://flask.palletsprojects.com/</a>. Acesso em: 14 mar. 2026.</p>
-  <p>POSTGRESQL GLOBAL DEVELOPMENT GROUP. <strong>PostgreSQL 16 Documentation</strong>. 2024. Disponível em: <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">https://www.postgresql.org/docs/</a>. Acesso em: 14 mar. 2026.</p>
-  <p>PYTHON SOFTWARE FOUNDATION (PSF). <strong>General Python FAQ: History of Python</strong>. 2024. Disponível em: <a href="https://docs.python.org/3/faq/general.html" target="_blank" rel="noopener noreferrer">https://docs.python.org/3/faq/general.html</a>. Acesso em: 14 mar. 2026.</p>
-  <p>RADÜNZ, T. Avaliação de usabilidade e segurança em assistentes conversacionais voltados à gestão financeira pessoal. <strong>Trabalhos Acadêmicos de Computação Aplicada</strong>, 2025.</p>
-  <p>RAGAZZO, Carlos; TOLENTINO, Pedro; CATALDO, Bruna. Governança de dados e inteligência artificial no sistema financeiro. <strong>Revista de Direito e Tecnologia</strong>, v. 9, n. 2, p. 78&ndash;99, 2023.</p>
-  <p>RATTANAPOKA, C.; PRUTSACHAINIMMIT, K.; CHOMSIRI, T. Design and Evaluation of a Conversational Expense Tracking Chatbot on Messaging Platforms. In: <strong>International Conference on Information Technology (InCIT)</strong>. IEEE, 2023. p. 115&ndash;120.</p>
-  <p>RUSSELL, Stuart; NORVIG, Peter. <strong>Inteligência Artificial</strong>. 3. ed. Rio de Janeiro: Elsevier, 2013.</p>
-  <p>RUSSELL, Stuart; NORVIG, Peter. <strong>Inteligência Artificial</strong>: uma abordagem moderna. 4. ed. Rio de Janeiro: GEN LTC, 2021.</p>
-  <p>SAMPIERI, Roberto Hernández; COLLADO, Carlos Fernández; LUCIO, María del Pilar Baptista. <strong>Metodologia de pesquisa</strong>. 5. ed. Porto Alegre: Penso, 2013.</p>
-  <p>SANTOS, F. R.; PINHEIRO JUNIOR, L. P. Responsabilidade algorítmica e sistemas de apoio à decisão financeira baseados em IA. <strong>Revista Brasileira de Sistemas de Informação</strong>, v. 18, n. 1, p. 55&ndash;72, 2025.</p>
-  <p>SHARMA, R. et al. Explainable Artificial Intelligence (XAI) in Financial Services: A Review of Methods and Challenges. <strong>Journal of Financial Technology</strong>, v. 6, n. 2, p. 88&ndash;107, 2024.</p>
-  <p>SICHMAN, Jaime Simão. Inteligência Artificial e sociedade: avanços e desafios. <strong>Estudos Avançados</strong>, São Paulo, v. 35, n. 101, p. 37&ndash;50, 2021.</p>
-  <p>SOUZA, A. C. et al. Ferramentas digitais e chatbots no apoio à educação financeira no Brasil: desafios de validação e acesso. <strong>Revista de Tecnologias Educacionais e Financeiras</strong>, v. 6, n. 2, p. 41&ndash;58, 2024.</p>
-  <p>SQLALCHEMY AUTHORS. <strong>SQLAlchemy Documentation</strong>. 2024. Disponível em: <a href="https://docs.sqlalchemy.org/" target="_blank" rel="noopener noreferrer">https://docs.sqlalchemy.org/</a>. Acesso em: 14 mar. 2026.</p>
-  <p>TIANGOLO, Sebastián. <strong>FastAPI Documentation</strong>. 2024. Disponível em: <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">https://fastapi.tiangolo.com/</a>. Acesso em: 14 mar. 2026.</p>
-  <p>TIMOTIO, J. G. M.; VIEIRA, V. E. L.; OLIVEIRA, R. A.; SILVA, R. C. F. Inteligência Artificial no campo de finanças. <strong>Revista de Gestão e Secretariado (GeSec)</strong>, São José dos Pinhais, v. 15, n. 6, p. 1&ndash;19, 2024. Disponível em: <a href="http://doi.org/10.7769/gesec.v15i6.3935" target="_blank" rel="noopener noreferrer">http://doi.org/10.7769/gesec.v15i6.3935</a>. Acesso em: 13 mar. 2026.</p>
-  <p>VIOLANTE, Afonso; ANDRADE, António. O potencial da inteligência artificial na gestão. <strong>Gestão e Desenvolvimento</strong>, n. 30, p. 439&ndash;479, jun. 2022. DOI: 10.34632/gestaoedesenvolvimento.2022.11627. Disponível em: <a href="https://revistas.ucp.pt/index.php/gestaoedesenvolvimento/article/view/11627" target="_blank" rel="noopener noreferrer">https://revistas.ucp.pt/index.php/gestaoedesenvolvimento/article/view/11627</a>. Acesso em: 25 fev. 2026.</p>
-  <p>WILSON, Cheryll-Ann. Explainable AI in Finance: Addressing the Needs of Diverse Stakeholders. <strong>Research Report</strong>. CFA Institute Research and Policy Center, 2025. Disponível em: <a href="https://rpc.cfainstitute.org/sites/default/files/docs/research-reports/wilson_explainableaiinfinance_online.pdf" target="_blank" rel="noopener noreferrer">https://rpc.cfainstitute.org/sites/default/files/docs/research-reports/wilson_explainableaiinfinance_online.pdf</a>. Acesso em: 12 mar. 2026.</p>
-  <p>WALKER, Marilyn A. et al. PARADISE: A Framework for Evaluating Spoken Dialogue Agents. In: ANNUAL MEETING OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS (ACL), 35., 1997, Madrid. <strong>Proceedings [...]</strong> Somerset: ACL, 1997. p. 271&ndash;280.</p>
-  <p>VASWANI, Ashish et al. Attention Is All You Need. In: ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS), 30., 2017, Long Beach. <strong>Proceedings [...]</strong> Red Hook: Curran Associates, 2017. p. 5998&ndash;6008.</p>
-  <p>ZHANG, Guoqiang; HU, Michael Y.; PATUWO, B. Eddy; INDRO, Daniel C. Artificial neural networks in bankruptcy prediction: General framework and cross-validation analysis. <strong>European Journal of Operational Research</strong>, v. 116, n. 1, p. 16&ndash;32, jul. 1999.</p>
+  <main class="container">
+    <header>
+      <div class="header-text">
+        <h1>Referências Bibliográficas</h1>
+        <p class="subtitle">Lista completa de referências utilizadas no Trabalho de Conclusão de Curso (TCC).</p>
+      </div>
+      <a href="referencias-tcc.pdf" download="referencias-tcc.pdf" class="btn-download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Baixar PDF
+      </a>
+    </header>
+
+    <div class="toolbar">
+      <input
+        id="search"
+        class="search-input"
+        type="search"
+        placeholder="Filtrar por autor, título, ano ou palavra-chave..."
+        aria-label="Filtrar referências"
+      >
+      <span id="count" class="count-badge">67 referências</span>
+    </div>
+
+    <ul id="ref-list" class="ref-list">
+        <li class="ref-item">AHMAD, Ans; FERNÁNDEZ GALEOTE, Daniel; XI, Nannan; HAMARI, Juho. Gamification of Personal Finance: A Systematic Literature Review. In: <strong>Pacific Asia Conference on Information Systems (PACIS 2025) Proceedings</strong>. 2025. Disponível em: <a href="https://aisel.aisnet.org/pacis2025/general_topic/general_topic/20/" target="_blank" rel="noopener noreferrer">https://aisel.aisnet.org/pacis2025/general_topic/general_topic/20/</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">ALLAS, Tera et al. <strong>Notes from the AI frontier</strong>: Modeling the impact of AI on the world economy. McKinsey Global Institute, set. 2018.</li>
+        <li class="ref-item">ALMEIDA, R. S. et al. Inteligência artificial aplicada à gestão financeira: tendências e desafios operacionais. <strong>Revista Brasileira de Tecnologia e Finanças</strong>, v. 8, n. 1, p. 12&ndash;28, 2025.</li>
+        <li class="ref-item">ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. RTE 236 &ndash; Revista Técnica de Educação. Rio de Janeiro: <strong>ABNT</strong>, 2023. p. 16. Disponível em: <a href="https://abt-br.org.br/wp-content/uploads/2023/03/RTE_236.pdf" target="_blank" rel="noopener noreferrer">https://abt-br.org.br/wp-content/uploads/2023/03/RTE_236.pdf</a>. Acesso em: 13 mar. 2026.</li>
+        <li class="ref-item">BANCO CENTRAL DO BRASIL. <strong>Série Cidadania Financeira</strong>: estudos sobre educação e inclusão financeira no Brasil. Brasília: <strong>BCB</strong>, 2018.</li>
+        <li class="ref-item">BANCO CENTRAL DO BRASIL. Open Finance (página institucional). Brasília: <strong>BCB</strong>, [2024]. Disponível em: <a href="https://www.bcb.gov.br/estabilidadefinanceira/openbanking" target="_blank" rel="noopener noreferrer">https://www.bcb.gov.br/estabilidadefinanceira/openbanking</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">BANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de maio de 2025. Divulga a versão 7.0 do Manual de APIs do Open Finance. Brasília: <strong>BCB</strong>, 2025. Disponível em: <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf" target="_blank" rel="noopener noreferrer">https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">BARBOSA, J. L. N. et al. Introdução ao Processamento de Linguagem Natural usando Python. In: <strong>III Escola Regional de Informática do Piauí (ERIPI)</strong>. Livro Anais Artigos e Minicursos, v. 1, n. 1, p. 336&ndash;360, jun. 2017. Disponível em: <a href="https://www.facom.ufu.br/~wendelmelo/terceiros/tutorial_nltk.pdf" target="_blank" rel="noopener noreferrer">https://www.facom.ufu.br/~wendelmelo/terceiros/tutorial_nltk.pdf</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">BARDIN, Laurence. <strong>Análise de conteúdo</strong>. São Paulo: Edições 70, 2016.</li>
+        <li class="ref-item">BINNER, Jane M.; KENDALL, Graham; CHEN, Shu-Heng (Ed.). <strong>Applications of Artificial Intelligence in Finance and Economics</strong>. Amsterdam: Elsevier, 2004. (Advances in Econometrics, v. 19).</li>
+        <li class="ref-item">BITRIÁN, Paula; BUIL, Isabel; CATALÁN, Sara. Making finance fun: the gamification of personal financial management apps. <strong>International Journal of Bank Marketing</strong>, v. 39, n. 7, p. 1310&ndash;1332, 2021. DOI: 10.1108/IJBM-02-2021-0074. Disponível em: <a href="https://zaguan.unizar.es/record/110844" target="_blank" rel="noopener noreferrer">https://zaguan.unizar.es/record/110844</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">BRASIL. Lei n<sup>o</sup> 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). <strong>Diário Oficial da União</strong>: seção 1, Brasília, DF, ano 155, n. 157, p. 59&ndash;64, 15 ago. 2018.</li>
+        <li class="ref-item">CAHN, Jack. <strong>CHATBOT: Architecture, Design, &amp; Development</strong>. 2017. 67 f. Senior Thesis (Computer and Information Science) &ndash; School of Engineering and Applied Science, University of Pennsylvania, Philadelphia, 2017. Disponível em: <a href="https://repository.upenn.edu/curej/204" target="_blank" rel="noopener noreferrer">https://repository.upenn.edu/curej/204</a>. Acesso em: 13 mar. 2026.</li>
+        <li class="ref-item">CAVALCANTE, Rodolfo C.; BRASILEIRO, Rodrigo C.; SOUZA, Victor L. F.; NOBREGA, Jarley P.; OLIVEIRA, Adriano L. I. Computational Intelligence and Financial Markets: A Survey and Future Directions. <strong>Expert Systems with Applications</strong>, v. 55, p. 194&ndash;211, ago. 2016.</li>
+        <li class="ref-item">ČERNEVIČIENĖ, Jurgita; KABAŠINSKAS, Audrius. Explainable artificial intelligence (XAI) in finance: a systematic literature review. <strong>Artificial Intelligence Review</strong>, v. 57, 2024. DOI: 10.1007/s10462-024-10854-8. Disponível em: <a href="https://link.springer.com/content/pdf/10.1007/s10462-024-10854-8.pdf" target="_blank" rel="noopener noreferrer">https://link.springer.com/content/pdf/10.1007/s10462-024-10854-8.pdf</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">CHENG, Xusen et al. Exploring the impact of artificial intelligence on organizational transformation and business innovation. <strong>Journal of Business Research</strong>, v. 139, p. 218&ndash;230, 2022.</li>
+        <li class="ref-item">CONSELHO NACIONAL DE DESENVOLVIMENTO CIENTÍFICO E TECNOLÓGICO (CNPq). <strong>Portaria CNPq n<sup>o</sup> 2.664, de 6 de março de 2026</strong>. Dispõe sobre diretrizes de integridade científica e uso transparente de inteligência artificial generativa em atividades de pesquisa. Brasília, DF: CNPq, 2026.</li>
+        <li class="ref-item">CORDEIRO, Nilton José Neves; COSTA, Manoel Guto Vasconcelos; SILVA, Márcio Nascimento da. Educação Financeira no Brasil: uma perspectiva panorâmica. <strong>Ensino da Matemática em Debate</strong>, São Paulo, v. 5, n. 1, p. 69&ndash;84, 2018.</li>
+        <li class="ref-item">CRESWELL, John W. <strong>Projeto de pesquisa</strong>: métodos qualitativo, quantitativo e misto. 3. ed. Porto Alegre: Artmed, 2010.</li>
+        <li class="ref-item">EXTRA. Turma da Mônica dá dicas e ensina a economizar em parceria com SPC. <strong>Jornal Extra</strong>, Rio de Janeiro, 21 mar. 2014. Economia. Disponível em: <a href="https://extra.globo.com/noticias/economia/turma-da-monica-da-dicas-ensina-economizar-em-parceria-com-spc-11932400.html" target="_blank" rel="noopener noreferrer">https://extra.globo.com/noticias/economia/turma-da-monica-da-dicas-ensina-economizar-em-parceria-com-spc-11932400.html</a>. Acesso em: 13 abr. 2026.</li>
+        <li class="ref-item">FONTES, Edison. <strong>Segurando a informação</strong>: políticas e normas para a segurança da informação. Rio de Janeiro: Brasport, 2006.</li>
+        <li class="ref-item">GIL, Antonio Carlos. <strong>Como elaborar projetos de pesquisa</strong>. 6. ed. São Paulo: Atlas, 2017.</li>
+        <li class="ref-item">GOKUL, S. <strong>Artificial Intelligence and Machine Learning Fundamentals</strong>. Birmingham: Packt Publishing, 2018.</li>
+        <li class="ref-item">GOMES, Dennis dos Santos. Inteligência Artificial: Conceitos e Aplicações. <strong>Revista Olhar Científico</strong>, Ariquemes, v. 1, n. 2, p. 234&ndash;246, ago./dez. 2010. Disponível em: <a href="https://www.professores.uff.br/screspo/wp-content/uploads/sites/127/2017/09/ia_intro.pdf" target="_blank" rel="noopener noreferrer">https://www.professores.uff.br/screspo/wp-content/uploads/sites/127/2017/09/ia_intro.pdf</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">GRATTAFIORI, Aaron et al. The Llama 3 Herd of Models. <strong>arXiv preprint arXiv:2407.21783</strong>, 2024.</li>
+        <li class="ref-item">GUPTA, B. M.; DHAWAN, S. M. Artificial Intelligence Research in India: A Scientometric Assessment of Publications Output during 2007&ndash;16. <strong>DESIDOC Journal of Library &amp; Information Technology</strong>, v. 38, n. 6, p. 416&ndash;422, 2018.</li>
+        <li class="ref-item">HASAN, M. M.; POPP, J.; OLÁH, J. Current landscape and influence of big data on finance. <strong>Journal of Big Data</strong>, v. 7, n. 1, p. 1&ndash;17, 2020.</li>
+        <li class="ref-item">LAKATOS, Eva Maria; MARCONI, Marina de Andrade. <strong>Fundamentos de metodologia científica</strong>. 8. ed. São Paulo: Atlas, 2017.</li>
+        <li class="ref-item">LI, X. Big Data and Machine Learning in Financial Management: Trends and Applications. <strong>Journal of Financial Data Science</strong>, v. 3, n. 2, p. 45&ndash;60, 2021.</li>
+        <li class="ref-item">MANGABEIRA, L. F. Percepções sobre o uso de inteligência artificial no suporte à decisão financeira pessoal. <strong>Revista de Administração e Inovação Financeira</strong>, v. 12, n. 1, p. 33&ndash;49, 2025.</li>
+        <li class="ref-item">MCCARTHY, John. <strong>What is Artificial Intelligence?</strong> Stanford: Computer Science Department, Stanford University, 2007.</li>
+        <li class="ref-item">MELO, Wendel. <strong>Repositório de Materiais Didáticos e Tutoriais de Programação e PLN</strong>. Uberlândia: FACOM/UFU, 2024. Disponível em: <a href="https://www.facom.ufu.br/~wendelmelo/" target="_blank" rel="noopener noreferrer">https://www.facom.ufu.br/~wendelmelo/</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">MIKALEF, Patrick; GUPTA, Manjul. Artificial intelligence capability: Conceptualization, measurement calibration, and empirical study on its impact on organizational creativity and firm performance. <strong>Information &amp; Management</strong>, v. 58, n. 3, p. 103434, 2021.</li>
+        <li class="ref-item">MONARD, Maria Carolina; BARANAUSKAS, José Augusto. Aplicações de Inteligência Artificial: uma visão geral. In: REZENDE, Solange Oliveira (Org.). <strong>Sistemas Inteligentes</strong>: fundamentos e aplicações. Barueri: Manole, 2000. Cap. 1, p. 1&ndash;18.</li>
+        <li class="ref-item">NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY (NIST). <strong>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</strong>. NIST AI 100-1, jan. 2023. Disponível em: <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">NELSON, David M. Q.; PEREIRA, Adriano C. M.; OLIVEIRA, Renato A. de. Stock market's price movement prediction with LSTM neural networks. In: <strong>International Joint Conference on Neural Networks (IJCNN)</strong>. Anchorage: IEEE, 2017. p. 1419&ndash;1426.</li>
+        <li class="ref-item">NEVES, Denise Lemes Fernandes et al. A segurança da informação de encontro às conformidades da LGPD. <strong>Revista Processando o Saber</strong>, Praia Grande, v. 13, p. 186&ndash;198, 2021. Disponível em: <a href="https://www.fatecpg.edu.br/revista/index.php/ps/article/view/171" target="_blank" rel="noopener noreferrer">https://www.fatecpg.edu.br/revista/index.php/ps/article/view/171</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">NIELSEN, Jakob. Enhancing the explanatory power of usability heuristics. In: SIGCHI CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS (CHI '94), 1994, Boston. <strong>Proceedings [...]</strong> New York: ACM, 1994. p. 152&ndash;158.</li>
+        <li class="ref-item">OLIVEIRA, M. A. Ética, transparência e explicabilidade em modelos de inteligência artificial aplicados ao mercado financeiro. <strong>Revista de Governança Digital</strong>, v. 4, n. 2, p. 45&ndash;62, 2023.</li>
+        <li class="ref-item">OLIVEIRA, R. A. et al. Impactos operacionais e analíticos da inteligência artificial na gestão financeira contemporânea. <strong>Revista de Gestão e Finanças</strong>, v. 10, n. 3, p. 112&ndash;130, 2024.</li>
+        <li class="ref-item">OPEN FINANCE BRASIL. <strong>Home &ndash; Open Finance Brasil</strong>. [2024]. Disponível em: <a href="https://openfinancebrasil.org.br/" target="_blank" rel="noopener noreferrer">https://openfinancebrasil.org.br/</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">ORACLE CORPORATION. <strong>MySQL 8.0 Reference Manual</strong>. 2024. Disponível em: <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer">https://dev.mysql.com/doc/</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT (OECD). <strong>Recommendation on Principles and Good Practices for Financial Education and Awareness</strong>. Paris: OECD, 2005.</li>
+        <li class="ref-item">ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT (OECD/INFE). <strong>Financial Education and the Crisis</strong>: Policy Paper and Guidance. Paris: OECD, 2009.</li>
+        <li class="ref-item">ORGANISATION FOR ECONOMIC CO-OPERATION AND DEVELOPMENT (OECD). <strong>OECD/INFE 2020 International Survey of Adult Financial Literacy</strong>. Paris: OECD, 2020. Disponível em: <a href="https://www.oecd.org/en/publications/oecd-infe-2020-international-survey-of-adult-financial-literacy_145f5607-en.html" target="_blank" rel="noopener noreferrer">https://www.oecd.org/en/publications/oecd-infe-2020-international-survey-of-adult-financial-literacy_145f5607-en.html</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">OZILI, Peterson K. Big data and artificial intelligence for financial inclusion: benefits and issues. <strong>Artificial Intelligence and Big Data for Financial Risk Management</strong>, p. 1&ndash;18, 2021.</li>
+        <li class="ref-item">PALLETS PROJECTS. <strong>Flask Documentation (3.0.x)</strong>. 2024. Disponível em: <a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener noreferrer">https://flask.palletsprojects.com/</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">POSTGRESQL GLOBAL DEVELOPMENT GROUP. <strong>PostgreSQL 16 Documentation</strong>. 2024. Disponível em: <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener noreferrer">https://www.postgresql.org/docs/</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">PYTHON SOFTWARE FOUNDATION (PSF). <strong>General Python FAQ: History of Python</strong>. 2024. Disponível em: <a href="https://docs.python.org/3/faq/general.html" target="_blank" rel="noopener noreferrer">https://docs.python.org/3/faq/general.html</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">RADÜNZ, T. Avaliação de usabilidade e segurança em assistentes conversacionais voltados à gestão financeira pessoal. <strong>Trabalhos Acadêmicos de Computação Aplicada</strong>, 2025.</li>
+        <li class="ref-item">RAGAZZO, Carlos; TOLENTINO, Pedro; CATALDO, Bruna. Governança de dados e inteligência artificial no sistema financeiro. <strong>Revista de Direito e Tecnologia</strong>, v. 9, n. 2, p. 78&ndash;99, 2023.</li>
+        <li class="ref-item">RATTANAPOKA, C.; PRUTSACHAINIMMIT, K.; CHOMSIRI, T. Design and Evaluation of a Conversational Expense Tracking Chatbot on Messaging Platforms. In: <strong>International Conference on Information Technology (InCIT)</strong>. IEEE, 2023. p. 115&ndash;120.</li>
+        <li class="ref-item">RUSSELL, Stuart; NORVIG, Peter. <strong>Inteligência Artificial</strong>. 3. ed. Rio de Janeiro: Elsevier, 2013.</li>
+        <li class="ref-item">RUSSELL, Stuart; NORVIG, Peter. <strong>Inteligência Artificial</strong>: uma abordagem moderna. 4. ed. Rio de Janeiro: GEN LTC, 2021.</li>
+        <li class="ref-item">SAMPIERI, Roberto Hernández; COLLADO, Carlos Fernández; LUCIO, María del Pilar Baptista. <strong>Metodologia de pesquisa</strong>. 5. ed. Porto Alegre: Penso, 2013.</li>
+        <li class="ref-item">SANTOS, F. R.; PINHEIRO JUNIOR, L. P. Responsabilidade algorítmica e sistemas de apoio à decisão financeira baseados em IA. <strong>Revista Brasileira de Sistemas de Informação</strong>, v. 18, n. 1, p. 55&ndash;72, 2025.</li>
+        <li class="ref-item">SHARMA, R. et al. Explainable Artificial Intelligence (XAI) in Financial Services: A Review of Methods and Challenges. <strong>Journal of Financial Technology</strong>, v. 6, n. 2, p. 88&ndash;107, 2024.</li>
+        <li class="ref-item">SICHMAN, Jaime Simão. Inteligência Artificial e sociedade: avanços e desafios. <strong>Estudos Avançados</strong>, São Paulo, v. 35, n. 101, p. 37&ndash;50, 2021.</li>
+        <li class="ref-item">SOUZA, A. C. et al. Ferramentas digitais e chatbots no apoio à educação financeira no Brasil: desafios de validação e acesso. <strong>Revista de Tecnologias Educacionais e Financeiras</strong>, v. 6, n. 2, p. 41&ndash;58, 2024.</li>
+        <li class="ref-item">SQLALCHEMY AUTHORS. <strong>SQLAlchemy Documentation</strong>. 2024. Disponível em: <a href="https://docs.sqlalchemy.org/" target="_blank" rel="noopener noreferrer">https://docs.sqlalchemy.org/</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">TIANGOLO, Sebastián. <strong>FastAPI Documentation</strong>. 2024. Disponível em: <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">https://fastapi.tiangolo.com/</a>. Acesso em: 14 mar. 2026.</li>
+        <li class="ref-item">TIMOTIO, J. G. M.; VIEIRA, V. E. L.; OLIVEIRA, R. A.; SILVA, R. C. F. Inteligência Artificial no campo de finanças. <strong>Revista de Gestão e Secretariado (GeSec)</strong>, São José dos Pinhais, v. 15, n. 6, p. 1&ndash;19, 2024. Disponível em: <a href="http://doi.org/10.7769/gesec.v15i6.3935" target="_blank" rel="noopener noreferrer">http://doi.org/10.7769/gesec.v15i6.3935</a>. Acesso em: 13 mar. 2026.</li>
+        <li class="ref-item">VIOLANTE, Afonso; ANDRADE, António. O potencial da inteligência artificial na gestão. <strong>Gestão e Desenvolvimento</strong>, n. 30, p. 439&ndash;479, jun. 2022. DOI: 10.34632/gestaoedesenvolvimento.2022.11627. Disponível em: <a href="https://revistas.ucp.pt/index.php/gestaoedesenvolvimento/article/view/11627" target="_blank" rel="noopener noreferrer">https://revistas.ucp.pt/index.php/gestaoedesenvolvimento/article/view/11627</a>. Acesso em: 25 fev. 2026.</li>
+        <li class="ref-item">WILSON, Cheryll-Ann. Explainable AI in Finance: Addressing the Needs of Diverse Stakeholders. <strong>Research Report</strong>. CFA Institute Research and Policy Center, 2025. Disponível em: <a href="https://rpc.cfainstitute.org/sites/default/files/docs/research-reports/wilson_explainableaiinfinance_online.pdf" target="_blank" rel="noopener noreferrer">https://rpc.cfainstitute.org/sites/default/files/docs/research-reports/wilson_explainableaiinfinance_online.pdf</a>. Acesso em: 12 mar. 2026.</li>
+        <li class="ref-item">WALKER, Marilyn A. et al. PARADISE: A Framework for Evaluating Spoken Dialogue Agents. In: ANNUAL MEETING OF THE ASSOCIATION FOR COMPUTATIONAL LINGUISTICS (ACL), 35., 1997, Madrid. <strong>Proceedings [...]</strong> Somerset: ACL, 1997. p. 271&ndash;280.</li>
+        <li class="ref-item">VASWANI, Ashish et al. Attention Is All You Need. In: ADVANCES IN NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS), 30., 2017, Long Beach. <strong>Proceedings [...]</strong> Red Hook: Curran Associates, 2017. p. 5998&ndash;6008.</li>
+        <li class="ref-item">ZHANG, Guoqiang; HU, Michael Y.; PATUWO, B. Eddy; INDRO, Daniel C. Artificial neural networks in bankruptcy prediction: General framework and cross-validation analysis. <strong>European Journal of Operational Research</strong>, v. 116, n. 1, p. 16&ndash;32, jul. 1999.</li>
+    </ul>
+    <p id="empty-state" class="empty-state">Nenhuma referência encontrada para esse filtro.</p>
+  </main>
+
+  <script>
+    const input = document.getElementById('search');
+    const items = Array.from(document.querySelectorAll('.ref-item'));
+    const countEl = document.getElementById('count');
+    const emptyEl = document.getElementById('empty-state');
+    const total = items.length;
+
+    const normalize = (str) =>
+      str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    input.addEventListener('input', () => {
+      const q = normalize(input.value.trim());
+      let visible = 0;
+      for (const item of items) {
+        const match = !q || normalize(item.textContent).includes(q);
+        item.style.display = match ? '' : 'none';
+        if (match) visible++;
+      }
+      countEl.textContent = visible === total
+        ? `${total} referências`
+        : `${visible} de ${total} referências`;
+      emptyEl.style.display = visible === 0 ? 'block' : 'none';
+    });
+  </script>
 </body>
 </html>
